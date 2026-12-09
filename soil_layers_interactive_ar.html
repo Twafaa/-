@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رحلة إلى أعماق التربة</title>
+<style>
+:root{--ink:#26352d;--green:#39744b;--paper:#fbfaf5;--line:#e6e1d5}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#eef5ed,#fbfaf5 340px);font-family:Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.7}
+main{max-width:850px;margin:auto;padding:22px 16px 48px}
+header{text-align:center;padding:18px 10px 22px}
+header .tag{display:inline-block;background:#dcebdd;color:#28613b;border-radius:30px;padding:4px 14px;font-size:13px}
+h1{font-size:clamp(26px,5vw,40px);margin:10px 0 2px;color:#285b3b}
+.sub{color:#64736a;margin:0}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin:15px 0;box-shadow:0 5px 18px #31452b0b}
+h2{font-size:20px;margin:0 0 8px}
+.profile{border-radius:14px;overflow:hidden;border:1px solid #ddd}
+.layer{width:100%;border:0;color:white;text-align:right;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font:inherit;min-height:66px}
+.layer:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #f2c45d;outline-offset:2px}
+.layer strong{display:block}.layer small{display:block;opacity:.9}
+.layer span{font-size:24px}
+.info{background:#f3f6ef;border-radius:12px;padding:14px;margin-top:12px;min-height:105px}
+.info h3{margin:0 0 5px;color:#315f3e}
+label{display:block;font-weight:bold;margin:12px 0 4px}
+select{width:100%;padding:11px;border:1px solid #cfcfc4;border-radius:10px;background:white;font:inherit}
+button.action{background:#39744b;color:white;border:0;border-radius:11px;padding:11px 18px;font:inherit;font-weight:bold;cursor:pointer;margin-top:14px}
+button.action:disabled{opacity:.45;cursor:not-allowed}
+.question{padding:12px 0;border-bottom:1px solid #eee}
+.question:last-child{border:0}
+.options label{font-weight:normal;display:flex;align-items:center;gap:8px;margin:5px 0;cursor:pointer}
+.feedback{font-weight:bold;margin-top:6px;font-size:14px}
+.good{color:#267542}.bad{color:#b34a37}
+.score{text-align:center;font-size:25px;color:#267542;font-weight:bold;margin:12px}
+footer{text-align:center;color:#778178;font-size:12px;margin-top:22px}
+@media(min-width:650px){.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<span class="tag">نشاط استكشافي تفاعلي · العلوم · الصف السادس</span>
+<h1>🌍 رحلة إلى أعماق التربة</h1>
+<p class="sub">اكتشفي طبقات التربة، ثم اختبري فهمك من خلال التحديات.</p>
+</header>
+
+<section class="card">
+<h2>أولًا: استكشفي طبقات التربة</h2>
+<p>اضغطي على كل طبقة في المقطع الرأسي لتتعرفي على اسمها وخصائصها.</p>
+<div class="grid">
+<div class="profile" aria-label="مقطع طبقات التربة">
+<button class="layer" style="background:#65432f" data-layer="0"><div><strong>طبقة الدبال</strong><small>بقايا عضوية متحللة</small></div><span>🍂</span></button>
+<button class="layer" style="background:#98613a" data-layer="1"><div><strong>التربة السطحية</strong><small>معادن ومواد عضوية وجذور</small></div><span>🌱</span></button>
+<button class="layer" style="background:#bd8957" data-layer="2"><div><strong>التربة تحت السطحية</strong><small>تتجمع فيها بعض المعادن</small></div><span>🪨</span></button>
+<button class="layer" style="background:#d0ad82;color:#392b1c" data-layer="3"><div><strong>مادة الأصل</strong><small>مواد صخرية متفتتة</small></div><span>⛰️</span></button>
+<button class="layer" style="background:#777b80" data-layer="4"><div><strong>الصخر الصلب</strong><small>الصخر الأساس</small></div><span>🪨</span></button>
+</div>
+<div class="info" id="layerInfo" aria-live="polite">
+<h3>اختاري طبقة من المقطع</h3>
+<p>ستظهر هنا معلوماتها وسؤال للتفكير.</p>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>ثانيًا: تحدي ترتيب الطبقات</h2>
+<p>اختاري اسم الطبقة المناسبة لكل مستوى، بدءًا من أعلى المقطع إلى أسفله.</p>
+<div id="orderInputs"></div>
+<button class="action" id="checkOrder">تحققي من الترتيب</button>
+<div id="orderFeedback" class="feedback" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<h2>ثالثًا: اختبري معلوماتك</h2>
+<div id="quiz"></div>
+<button class="action" id="checkQuiz">تصحيح الإجابات</button>
+<div id="quizFeedback" aria-live="polite"></div>
+</section>
+<footer>نشاط تعليمي تفاعلي — رحلة إلى أعماق التربة</footer>
+</main>
+<script>
+const layers=[
+{name:"طبقة الدبال",desc:"طبقة سطحية غنية ببقايا النباتات والحيوانات المتحللة، وتحتوي على مواد عضوية.",clue:"أين تتراكم بقايا أوراق النباتات المتحللة؟"},
+{name:"التربة السطحية",desc:"تحتوي على معادن ومواد عضوية، وتنمو فيها جذور كثير من النباتات وتعيش كائنات حية.",clue:"أين تنمو معظم جذور النباتات الصغيرة؟"},
+{name:"التربة تحت السطحية",desc:"تحتوي على معادن متجمعة انتقلت من الطبقات العليا، وتكون عادة أقل في المواد العضوية.",clue:"أي طبقة تتجمع فيها بعض المعادن المنقولة من الأعلى؟"},
+{name:"مادة الأصل",desc:"تتكون من صخور ومواد متفتتة تبدأ منها عملية تكوّن التربة.",clue:"ما المادة التي تتفتت لتسهم في تكوّن التربة؟"},
+{name:"الصخر الصلب",desc:"طبقة صخرية صلبة تقع أسفل مقطع التربة، وتُعرف بالصخر الأساس.",clue:"ما الطبقة الصخرية الصلبة في أسفل المقطع؟"}
+];
+document.querySelectorAll(".layer").forEach(btn=>btn.addEventListener("click",()=>{
+ const l=layers[Number(btn.dataset.layer)];
+ document.getElementById("layerInfo").innerHTML=`<h3>${l.name}</h3><p>${l.desc}</p><p><strong>فكري:</strong> ${l.clue}</p>`;
+}));
+const opts=layers.map((l,i)=>`<option value="${i}">${l.name}</option>`).join("");
+const order=document.getElementById("orderInputs");
+for(let i=0;i<5;i++) order.innerHTML+=`<label for="level${i}">المستوى ${i+1}</label><select id="level${i}"><option value="">اختاري الطبقة</option>${opts}</select>`;
+document.getElementById("checkOrder").addEventListener("click",()=>{
+ const vals=[0,1,2,3,4].map(i=>document.getElementById("level"+i).value);
+ const out=document.getElementById("orderFeedback");
+ if(vals.some(v=>v==="")){out.className="feedback bad";out.textContent="أكملي اختيار الطبقات الخمس أولًا.";return}
+ if(vals.every((v,i)=>Number(v)===i)){out.className="feedback good";out.textContent="أحسنتِ! ترتيب الطبقات صحيح بالكامل 🎉"}
+ else{out.className="feedback bad";out.textContent="ليس الترتيب صحيحًا بالكامل. راجعي المقطع وحاولي مرة أخرى."}
+});
+const qs=[
+{q:"أي طبقة تحتوي على بقايا الكائنات الحية المتحللة؟",a:["الدبال","مادة الأصل","الصخر الصلب"],c:0},
+{q:"أين توجد معظم المواد العضوية والجذور؟",a:["الصخر الصلب","التربة السطحية","مادة الأصل"],c:1},
+{q:"ما الطبقة التي تقع أسفل التربة تحت السطحية؟",a:["الدبال","مادة الأصل","التربة السطحية"],c:1}
+];
+const quiz=document.getElementById("quiz");
+qs.forEach((q,i)=>{
+ const div=document.createElement("div");div.className="question";
+ div.innerHTML=`<strong>${i+1}. ${q.q}</strong><div class="options">${q.a.map((a,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${a}</label>`).join("")}</div><div id="fb${i}" class="feedback"></div>`;
+ quiz.appendChild(div);
+});
+document.getElementById("checkQuiz").addEventListener("click",()=>{
+ let score=0,answered=0;
+ qs.forEach((q,i)=>{
+  const chosen=document.querySelector(`input[name="q${i}"]:checked`);
+  const fb=document.getElementById("fb"+i);
+  if(!chosen){fb.className="feedback bad";fb.textContent="لم تختاري إجابة بعد.";return}
+  answered++;
+  if(Number(chosen.value)===q.c){score++;fb.className="feedback good";fb.textContent="إجابة صحيحة ✓"}
+  else{fb.className="feedback bad";fb.textContent="الإجابة الصحيحة: "+q.a[q.c]}
+ });
+ const box=document.getElementById("quizFeedback");
+ box.innerHTML=answered===3?`<div class="score">نتيجتك: ${score} / 3</div>`:"<p class='feedback'>أجيبي عن الأسئلة كلها لعرض نتيجتك النهائية.</p>";
+});
+</script>
+</body>
+</html>
