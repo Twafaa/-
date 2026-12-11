@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123c42">
+<title>مستشارات الطاقة | مدن المستقبل</title>
+<style>
+:root{--ink:#173c3d;--muted:#637b78;--cream:#fbf8ef;--paper:#fffdf7;--teal:#187b72;--mint:#dff2e9;--gold:#efbd58;--coral:#e98268;--line:#dce8df;--shadow:0 16px 42px #183d3514}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#e2f2e9 0,transparent 34%),linear-gradient(135deg,#f8f6ed,#eef6f0);font-family:Tahoma,Arial,sans-serif;color:var(--ink);min-height:100vh}
+button{font:inherit;cursor:pointer} .wrap{max-width:1120px;margin:auto;padding:22px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.brand{font-weight:800;letter-spacing:.2px}.pill{background:#e2f2e9;border:1px solid #cce6d9;padding:8px 13px;border-radius:30px;font-size:12px;color:#28645a}
+.hero{background:linear-gradient(120deg,#123c42,#1c7068);color:white;border-radius:28px;padding:28px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff26;border-radius:50%;left:-60px;top:-100px;box-shadow:0 0 0 35px #ffffff0b,0 0 0 75px #ffffff08}
+.hero h1{font-size:clamp(28px,5vw,48px);margin:7px 0 10px}.hero p{max-width:680px;line-height:1.9;color:#e3f3ed;margin:0}.hero .eyebrow{color:#f5ce7a;font-size:13px;font-weight:bold}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.stat{background:#ffffff16;border:1px solid #ffffff30;border-radius:14px;padding:9px 13px;font-size:13px}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:27px 2px 13px}.section-title h2{margin:0;font-size:22px}.section-title p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.city-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.city{border:1px solid var(--line);background:var(--paper);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}.city-art{height:150px;position:relative;overflow:hidden;display:grid;place-items:center}.sun-art{background:linear-gradient(#f8d98d,#f5b96b 58%,#c9a66c 59%,#d9c18d)}.wind-art{background:linear-gradient(#b9e4e6,#e8f4df 65%,#8eb7a0 66%)}.water-art{background:linear-gradient(#b7e3df,#d9f0df 58%,#70b8b0 59%,#39918e)}.field-art{background:linear-gradient(#d9edc5,#f5e8b7 58%,#8eb56d 59%,#638d4f)}.geo-art{background:linear-gradient(#f5d9b7,#e8c29b 58%,#a8795c 59%,#76513f)}
+.city-art .emoji{font-size:72px;filter:drop-shadow(0 7px 5px #24483a22);z-index:1}.city-art:before,.city-art:after{content:"";position:absolute;border-radius:50%;background:#fff8;width:90px;height:90px;top:-35px;right:18%}.city-art:after{width:48px;height:48px;top:22px;right:65%}
+.city-body{padding:17px;display:flex;flex-direction:column;flex:1}.city-body h3{margin:0 0 7px;font-size:19px}.city-body p{margin:0;color:var(--muted);line-height:1.7;font-size:13px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.tag{background:#eff5ee;border-radius:20px;padding:6px 9px;font-size:11px;color:#456d60}.city button,.primary,.secondary{border:0;border-radius:13px;padding:12px 16px;font-weight:bold}.city button,.primary{background:var(--teal);color:white}.city button{margin-top:auto}.secondary{background:#edf4ee;color:var(--ink);border:1px solid var(--line)}
+.how{background:#fffdf7;border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:18px;line-height:1.9;color:#46615d;font-size:14px}
+footer{text-align:center;color:#82938d;font-size:12px;padding:25px}
+.modal{display:none;position:fixed;inset:0;background:#102e2bd9;z-index:10;padding:16px;overflow:auto}.modal.open{display:grid;place-items:center}.panel{background:var(--cream);width:min(760px,100%);border-radius:25px;padding:22px;box-shadow:0 25px 80px #0004;max-height:94vh;overflow:auto}.panel-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.panel-head h2{margin:0}.close{border:0;background:#e8eee7;border-radius:50%;width:38px;height:38px;font-size:20px;color:var(--ink)}
+.progress{height:8px;background:#e5e9df;border-radius:20px;margin:16px 0;overflow:hidden}.progress span{display:block;height:100%;background:var(--teal);width:0;transition:.2s}.question{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}.qmeta{font-size:12px;color:var(--teal);font-weight:bold}.question h3{font-size:18px;line-height:1.7;margin:9px 0 14px}.options{display:grid;gap:9px}.option{background:#fff;border:1px solid #d9e4dc;border-radius:12px;padding:12px;text-align:right;color:var(--ink);line-height:1.6}.option:hover{border-color:var(--teal);background:#f3faf5}.option.selected{border:2px solid var(--teal);background:#eaf6ef}.option:disabled{cursor:default;opacity:1}.feedback{display:none;background:#edf5ed;border-radius:12px;padding:12px;margin-top:12px;line-height:1.7;font-size:13px}.feedback.show{display:block}.actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:space-between;margin-top:16px}.result{text-align:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:15px}.score{font-size:44px;color:var(--teal);font-weight:800}.small{font-size:12px;color:var(--muted);line-height:1.7}
+@media(max-width:900px){.city-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.wrap{padding:14px}.city-grid{grid-template-columns:1fr}.city-art{height:125px}.hero{padding:22px}.section-title{align-items:start;flex-direction:column}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand">✦ مختبر المستقبل التعليمي</div><div class="pill">الصف السادس · العلوم</div></header>
+<section class="hero">
+<div class="eyebrow">مهمة تعاونية في حل المشكلات</div>
+<h1>مستشارات الطاقة</h1>
+<p>خمس مدن تبحث عن مصادر طاقة بديلة. ادرسن خصائص كل مدينة، واختَرن مصادر مناسبة، ثم استعددن لتبرير قراراتكن بالأدلة.</p>
+<div class="stats"><div class="stat">٥ مدن مستقبلية</div><div class="stat">١٠ أسئلة تفكير</div><div class="stat">اختيار + تبرير</div></div>
+</section>
+<div class="section-title"><div><h2>خريطة المدن</h2><p>اختاري مدينة لبدء المهمة. يمكن للمجموعة زيارة المدن الخمس.</p></div></div>
+<section class="city-grid">
+<article class="city"><div class="city-art sun-art"><div class="emoji">☀️</div></div><div class="city-body"><h3>مدينة الشمس</h3><p>تشرق الشمس معظم أيام السنة، وتحتاج المدينة إلى الكهرباء للمنازل والمدارس والمرافق.</p><div class="tags"><span class="tag">سطوع شمسي مرتفع</span><span class="tag">لا نهر كبير</span></div><button onclick="openCity(0)">دخول المدينة ←</button></div></article>
+<article class="city"><div class="city-art wind-art"><div class="emoji">🌬️</div></div><div class="city-body"><h3>مدينة الرياح</h3><p>تقع على ساحل مفتوح، وتهب فيها رياح قوية ومنتظمة، وتحتاج إلى الكهرباء للمنازل والمرافق.</p><div class="tags"><span class="tag">رياح منتظمة</span><span class="tag">ساحل مفتوح</span></div><button onclick="openCity(1)">دخول المدينة ←</button></div></article>
+<article class="city"><div class="city-art water-art"><div class="emoji">🌊</div></div><div class="city-body"><h3>مدينة المياه</h3><p>تقع بجوار نهر دائم الجريان وسدّ مناسب لتوليد الكهرباء، وتحتاج إلى الكهرباء للمنازل والمنشآت.</p><div class="tags"><span class="tag">مياه جارية</span><span class="tag">سد مناسب</span></div><button onclick="openCity(2)">دخول المدينة ←</button></div></article>
+<article class="city"><div class="city-art field-art"><div class="emoji">🌾</div></div><div class="city-body"><h3>مدينة الحقول</h3><p>تحيط بها مزارع ومناطق تربية حيوانات، وتتوافر فيها مخلفات نباتية وحيوانية يمكن الاستفادة منها لإنتاج الطاقة.</p><div class="tags"><span class="tag">مخلفات زراعية</span><span class="tag">مواد عضوية متاحة</span></div><button onclick="openCity(3)">دخول المدينة ←</button></div></article>
+<article class="city"><div class="city-art geo-art"><div class="emoji">♨️</div></div><div class="city-body"><h3>مدينة الأعماق</h3><p>تقع في منطقة تتوافر فيها حرارة جوفية مناسبة، ويمكن الاستفادة من حرارة باطن الأرض لتوفير الطاقة.</p><div class="tags"><span class="tag">حرارة باطن الأرض</span><span class="tag">مورد جوفي مناسب</span></div><button onclick="openCity(4)">دخول المدينة ←</button></div></article>
+</section>
+<div class="how"><strong>طريقة اللعب:</strong> افتحن المدينة، أجبن عن سؤالين حولها، ثم ناقشن الإجابات داخل المجموعة. بعد إكمال كل مدينة، تظهر نتيجتها وتفسيرات الإجابات. لا تعتمدن على التخمين؛ استندن إلى خصائص المدينة ومعلومات الكتاب.</div>
+<footer>مهمة تعليمية تفاعلية · مصادر الطاقة البديلة للوقود الأحفوري</footer>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+<div class="panel">
+<div class="panel-head"><div><div class="qmeta" id="cityLabel">مدينة الشمس</div><h2 id="panelTitle">مهمة المدينة</h2></div><button class="close" onclick="closeModal()" aria-label="إغلاق">×</button></div>
+<div class="progress"><span id="bar"></span></div>
+<div id="quiz"></div>
+<div id="cityResult"></div>
+<div class="actions"><button class="secondary" onclick="closeModal()">العودة إلى المدن</button><button class="primary" id="nextBtn" onclick="nextQuestion()" disabled>السؤال التالي</button></div>
+</div></div>
+<script>
+const cities=[
+ {name:"مدينة الشمس",qs:[
+  {q:"أي مصدرين يُعدّان خيارين مناسبين لهذه المدينة وفق معطياتها؟",o:["الطاقة الشمسية وطاقة الرياح","الطاقة الكهرومائية والكتلة الحيوية","الطاقة الحرارية الجوفية والطاقة الكهرومائية"],a:0,e:"توافر أشعة الشمس يجعل الطاقة الشمسية مناسبة. ويمكن أن تكون الرياح خيارًا إضافيًا إذا كانت متاحة؛ تذكّرن أن اختياركن ينبغي أن يستند إلى معطيات المدينة."},
+  {q:"ما السبب الأقوى لاختيار الطاقة الشمسية هنا؟",o:["وجود نهر دائم الجريان","توافر أشعة الشمس معظم أيام السنة","وجود مخلفات زراعية كثيرة"],a:1,e:"الخلايا الشمسية تستفيد من ضوء الشمس لإنتاج الكهرباء مباشرة."}
+ ]},
+ {name:"مدينة الرياح",qs:[
+  {q:"أي مصدرين يناسبان خصائص المدينة المذكورة؟",o:["طاقة الرياح والطاقة الشمسية","الطاقة الكهرومائية والكتلة الحيوية","الطاقة الكهرومائية والطاقة الحرارية الجوفية"],a:0,e:"الرياح القوية المنتظمة تجعل طاقة الرياح خيارًا مناسبًا. ويمكن أن تكون الشمس مصدرًا إضافيًا إذا كانت متاحة."},
+  {q:"إذا توقفت الرياح مؤقتًا، فما الفكرة الأفضل لتعزيز موثوقية الإمداد؟",o:["الاعتماد على الرياح وحدها","تنويع مصادر الطاقة بمصدر آخر مناسب","التوقف عن استخدام الكهرباء"],a:1,e:"تنويع المصادر يقلل الاعتماد على مصدر واحد، ويساعد على تلبية الحاجة إلى الكهرباء."}
+ ]},
+ {name:"مدينة المياه",qs:[
+  {q:"أي مصدر يناسب مدينة بجوار نهر دائم الجريان وسد مناسب لتوليد الكهرباء؟",o:["الطاقة الشمسية فقط","الطاقة الكهرومائية","الكتلة الحيوية"],a:1,e:"يمكن الاستفادة من حركة المياه في السد لتوليد الكهرباء."},
+  {q:"ما المقصود بالطاقة الكهرومائية؟",o:["الكهرباء الناتجة عن الاستفادة من حركة المياه","الطاقة الناتجة عن حرق الفحم","الطاقة الناتجة عن حرارة الشمس"],a:0,e:"الطاقة الكهرومائية هي الكهرباء التي تُنتج بالاستفادة من حركة المياه."}
+ ]},
+ {name:"مدينة الحقول",qs:[
+  {q:"تتوفر في المدينة مخلفات نباتية وحيوانية بكميات مناسبة. أي مصدر طاقة يمكن الاستفادة منه؟",o:["طاقة الكتلة الحيوية","الطاقة الكهرومائية","طاقة الرياح"],a:0,e:"يمكن الاستفادة من المواد العضوية، مثل بعض المخلفات النباتية والحيوانية، بوصفها كتلة حيوية لإنتاج الطاقة."},
+  {q:"أي وصف يعبّر عن الكتلة الحيوية؟",o:["الطاقة المستمدة من المواد العضوية مثل النباتات ومخلفاتها","الطاقة الناتجة عن حركة مياه الأنهار","الطاقة المستمدة من حرارة باطن الأرض"],a:0,e:"الكتلة الحيوية مواد عضوية يمكن استخدامها مصدرًا للطاقة، ومنها النباتات ومخلفاتها وبعض المخلفات الحيوانية."}
+ ]},
+ {name:"مدينة الأعماق",qs:[
+  {q:"توجد في المنطقة حرارة مناسبة في باطن الأرض. ما المصدر الأنسب؟",o:["الطاقة الحرارية الجوفية","الطاقة الشمسية","طاقة الرياح"],a:0,e:"تعتمد الطاقة الحرارية الجوفية على الاستفادة من الحرارة الموجودة داخل الأرض."},
+  {q:"من أين نحصل على الطاقة الحرارية الجوفية؟",o:["من حرارة باطن الأرض","من حركة أمواج البحر فقط","من احتراق المخلفات النباتية"],a:0,e:"مصدر هذه الطاقة هو الحرارة الطبيعية الموجودة في باطن الأرض، ويمكن الاستفادة منها حيث تتوافر الظروف المناسبة."}
+ ]}
+];
+let cityIndex=0,qIndex=0,answers={},cityScores=[null,null,null,null,null],finished=[false,false,false,false,false];
+function openCity(i){cityIndex=i;qIndex=0;document.getElementById("cityResult").innerHTML="";document.getElementById("nextBtn").style.display="";document.getElementById("modal").classList.add("open");render()}
+function closeModal(){document.getElementById("modal").classList.remove("open")}
+function key(){return cityIndex+"-"+qIndex}
+function render(){
+ const c=cities[cityIndex],q=c.qs[qIndex],saved=answers[key()];
+ document.getElementById("cityLabel").textContent=c.name;
+ document.getElementById("panelTitle").textContent="مهمة "+(qIndex+1)+" من 2";
+ document.getElementById("bar").style.width=((qIndex+1)/2*100)+"%";
+ document.getElementById("quiz").innerHTML=`<div class="question"><div class="qmeta">حللي المعطيات واختاري الإجابة الأنسب</div><h3>${q.q}</h3><div class="options">${q.o.map((x,j)=>`<button class="option ${saved===j?'selected':''}" ${saved!==undefined?'disabled':''} onclick="choose(${j})">${["أ","ب","ج"][j]}. ${x}</button>`).join("")}</div><div class="feedback ${saved!==undefined?'show':''}" id="feedback">${saved!==undefined?(saved===q.a?"✓ اختيار صحيح. ":"راجعي الاختيار. الإجابة الأنسب: "+q.o[q.a]+". ")+q.e:""}</div></div>`;
+ document.getElementById("nextBtn").disabled=saved===undefined;
+ document.getElementById("nextBtn").textContent=qIndex===1?"إنهاء المدينة":"السؤال التالي";
+}
+function choose(j){if(answers[key()]!==undefined)return;answers[key()]=j;render()}
+function nextQuestion(){
+ if(qIndex===0){qIndex=1;render();return}
+ let score=cities[cityIndex].qs.reduce((s,q,i)=>s+(answers[cityIndex+"-"+i]===q.a?1:0),0);
+ cityScores[cityIndex]=score;finished[cityIndex]=true;
+ document.getElementById("quiz").innerHTML="";
+ document.getElementById("nextBtn").style.display="none";
+ document.getElementById("cityResult").innerHTML=`<div class="result"><div class="score">${score} / 2</div><h3>أكملتِ مهمة ${cities[cityIndex].name}</h3><p>ناقشن داخل المجموعة: لماذا كانت هذه الاختيارات مناسبة لخصائص المدينة؟ وهل يوجد بديل آخر يمكن الدفاع عنه علميًا؟</p><button class="primary" onclick="closeModal()">العودة إلى خريطة المدن</button></div>`;
+}
+</script>
+</body>
+</html>
